@@ -50,8 +50,7 @@ RUN apk --no-cache add \
   libstdc++ \
   postgresql-client
 
-COPY --from=builder /work/target/release/simply-kaspa-indexer /usr/local/bin/
-RUN ln -s /usr/local/bin/simply-kaspa-indexer /usr/local/bin/kaspa-db-filler-ng
+COPY --from=builder /work/target/release/karlsen-indexer /usr/local/bin/
 
 USER 13337:13337
 
@@ -61,5 +60,5 @@ ARG COMMIT_ID
 ENV VERSION=$VERSION \
   COMMIT_ID=$COMMIT_ID
 
-ENTRYPOINT ["simply-kaspa-indexer"]
+ENTRYPOINT ["karlsen-indexer"]
 CMD ["--help"]
