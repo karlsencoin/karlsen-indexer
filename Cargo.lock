@@ -1573,6 +1573,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "karlsen-indexer"
+version = "0.0.0"
+dependencies = [
+ "bigdecimal",
+ "chrono",
+ "clap",
+ "crossbeam-queue",
+ "deadpool",
+ "env_logger",
+ "futures-util",
+ "hex",
+ "kaspa-hashes",
+ "kaspa-rpc-core",
+ "kaspa-wrpc-client",
+ "log",
+ "moka",
+ "simply-kaspa-cli",
+ "simply-kaspa-database",
+ "simply-kaspa-kaspad",
+ "simply-kaspa-mapping",
+ "tokio",
+]
+
+[[package]]
 name = "kaspa-addresses"
 version = "0.15.2"
 source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v0.15.2#9fae376500c3b7bde4ac0d0f03f15d47a4d6f12c"
@@ -3242,30 +3266,6 @@ dependencies = [
  "log",
  "regex",
  "sqlx",
-]
-
-[[package]]
-name = "simply-kaspa-indexer"
-version = "0.0.0"
-dependencies = [
- "bigdecimal",
- "chrono",
- "clap",
- "crossbeam-queue",
- "deadpool",
- "env_logger",
- "futures-util",
- "hex",
- "kaspa-hashes",
- "kaspa-rpc-core",
- "kaspa-wrpc-client",
- "log",
- "moka",
- "simply-kaspa-cli",
- "simply-kaspa-database",
- "simply-kaspa-kaspad",
- "simply-kaspa-mapping",
- "tokio",
 ]
 
 [[package]]
