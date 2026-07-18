@@ -1,5 +1,7 @@
-# Simply Kaspa Indexer
-A high performance Kaspa PostgreSQL indexer implemented in Rust.  
+# Karlsen Indexer
+A high performance Karlsen PostgreSQL indexer implemented in Rust.
+
+Forked from [supertypo/simply-kaspa-indexer](https://github.com/supertypo/simply-kaspa-indexer). The only functional change is the removal of a Kaspa-specific `virtual_daa_score` sync-heuristic that would otherwise falsely reject a synced Karlsen node. All other behavior tracks upstream.  
 
 ## About
 The indexer has been implemented from scratch by deriving the functional spec of [kaspa-db-filler](https://github.com/lAmeR1/kaspa-db-filler).  
@@ -51,7 +53,7 @@ kaspa:qrjtsnnpjyvlmkffdqyayrny3qyen9yjkpuw7xvhsz36n69wmrfdyf3nwv67t
 
 ## Run using precompiled Docker image
 ```shell
-docker run --rm -it supertypo/simply-kaspa-indexer -s ws://<kaspad_host>:17110 -d postgres://postgres:postgres@<postgres_host>:5432/postgres
+docker run --rm -it karlsencoin/karlsen-indexer -s ws://<kaspad_host>:17110 -d postgres://postgres:postgres@<postgres_host>:5432/postgres
 ```
 
 ## Build and run from source

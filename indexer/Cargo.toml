@@ -1,6 +1,6 @@
 [package]
-name = "simply-kaspa-indexer"
-description = "Simply Kaspa Indexer"
+name = "karlsen-indexer"
+description = "Karlsen network indexer, forked from simply-kaspa-indexer"
 rust-version.workspace = true
 authors.workspace = true
 license-file.workspace = true
