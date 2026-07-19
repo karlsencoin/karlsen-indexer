@@ -2049,6 +2049,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "karlsen-indexer"
+version = "0.0.0"
+dependencies = [
+ "axum 0.8.7",
+ "bigdecimal",
+ "bytesize",
+ "chrono",
+ "clap",
+ "crossbeam-queue",
+ "deadpool",
+ "env_logger",
+ "futures-util",
+ "hex",
+ "humantime",
+ "humantime-serde",
+ "indexmap 2.12.1",
+ "kaspa-addresses",
+ "kaspa-consensus-core",
+ "kaspa-hashes",
+ "kaspa-p2p-lib",
+ "kaspa-rpc-core",
+ "kaspa-txscript",
+ "kaspa-wrpc-client",
+ "log",
+ "moka",
+ "rand 0.9.2",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "simply-kaspa-cli",
+ "simply-kaspa-database",
+ "simply-kaspa-kaspad",
+ "simply-kaspa-mapping",
+ "simply-kaspa-signal",
+ "sysinfo 0.37.2",
+ "tokio",
+ "tokio-cron-scheduler",
+ "tonic 0.14.2",
+ "tower-http 0.6.7",
+ "url",
+ "utoipa",
+ "utoipa-axum",
+ "utoipa-swagger-ui",
+ "uuid 1.12.1",
+]
+
+[[package]]
 name = "kaspa-addresses"
 version = "1.0.1"
 source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v1.0.1#fcd9c28f9b211b9872a0c90a8c94f79466ffb063"
@@ -4162,53 +4209,6 @@ dependencies = [
  "log",
  "regex",
  "sqlx",
-]
-
-[[package]]
-name = "simply-kaspa-indexer"
-version = "0.0.0"
-dependencies = [
- "axum 0.8.7",
- "bigdecimal",
- "bytesize",
- "chrono",
- "clap",
- "crossbeam-queue",
- "deadpool",
- "env_logger",
- "futures-util",
- "hex",
- "humantime",
- "humantime-serde",
- "indexmap 2.12.1",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-p2p-lib",
- "kaspa-rpc-core",
- "kaspa-txscript",
- "kaspa-wrpc-client",
- "log",
- "moka",
- "rand 0.9.2",
- "serde",
- "serde_json",
- "serde_with",
- "simply-kaspa-cli",
- "simply-kaspa-database",
- "simply-kaspa-kaspad",
- "simply-kaspa-mapping",
- "simply-kaspa-signal",
- "sysinfo 0.37.2",
- "tokio",
- "tokio-cron-scheduler",
- "tonic 0.14.2",
- "tower-http 0.6.7",
- "url",
- "utoipa",
- "utoipa-axum",
- "utoipa-swagger-ui",
- "uuid 1.12.1",
 ]
 
 [[package]]
