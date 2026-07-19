@@ -1968,6 +1968,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "karlsen-indexer"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "bytesize",
+ "chrono",
+ "clap",
+ "crossbeam-queue",
+ "deadpool",
+ "env_logger",
+ "futures-util",
+ "hex",
+ "humantime",
+ "humantime-serde",
+ "indexmap 2.13.0",
+ "kaspa-hashes",
+ "kaspa-rpc-core",
+ "kaspa-wrpc-client",
+ "log",
+ "moka",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "simply-kaspa-cli",
+ "simply-kaspa-database",
+ "simply-kaspa-kaspad",
+ "simply-kaspa-mapping",
+ "simply-kaspa-signal",
+ "sysinfo 0.38.3",
+ "tokio",
+ "tokio-cron-scheduler",
+ "tower-http",
+ "utoipa",
+ "utoipa-axum",
+ "utoipa-swagger-ui",
+]
+
+[[package]]
 name = "kaspa-addresses"
 version = "1.1.0"
 source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v1.1.0#e97070faa3826c590f477e327c82daaddd6178f4"
@@ -3966,44 +4004,6 @@ dependencies = [
  "log",
  "regex",
  "sqlx",
-]
-
-[[package]]
-name = "simply-kaspa-indexer"
-version = "0.0.0"
-dependencies = [
- "axum",
- "bytesize",
- "chrono",
- "clap",
- "crossbeam-queue",
- "deadpool",
- "env_logger",
- "futures-util",
- "hex",
- "humantime",
- "humantime-serde",
- "indexmap 2.13.0",
- "kaspa-hashes",
- "kaspa-rpc-core",
- "kaspa-wrpc-client",
- "log",
- "moka",
- "serde",
- "serde_json",
- "serde_with",
- "simply-kaspa-cli",
- "simply-kaspa-database",
- "simply-kaspa-kaspad",
- "simply-kaspa-mapping",
- "simply-kaspa-signal",
- "sysinfo 0.38.3",
- "tokio",
- "tokio-cron-scheduler",
- "tower-http",
- "utoipa",
- "utoipa-axum",
- "utoipa-swagger-ui",
 ]
 
 [[package]]
