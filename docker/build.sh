@@ -1,9 +1,8 @@
 #!/bin/sh
 ARCHES="linux/amd64 linux/arm64"
 
-REPO_URL="https://github.com/supertypo/simply-kaspa-indexer"
-DOCKER_REPO1="supertypo/simply-kaspa-indexer"
-DOCKER_REPO2="supertypo/kaspa-db-filler-ng"
+REPO_URL="https://github.com/karlsencoin/karlsen-indexer"
+DOCKER_REPO1="karlsencoin/karlsen-indexer"
 BUILD_DIR="$(dirname $0)"
 PUSH=$1
 VERSIONS=$2
@@ -44,22 +43,16 @@ plain_build() {
     --build-arg VERSION="$gitDescribe" \
     --tag ${DOCKER_REPO1}:$tag "$BUILD_DIR"
 
-  $docker tag ${DOCKER_REPO1}:$tag ${DOCKER_REPO2}:$tag
-  echo Tagged $DOCKER_REPO2:$tag
 
   for version in $VERSIONS; do
     $docker tag $DOCKER_REPO1:$tag $DOCKER_REPO1:$version
     echo Tagged $DOCKER_REPO1:$version
-    $docker tag $DOCKER_REPO2:$tag $DOCKER_REPO2:$version
-    echo Tagged $DOCKER_REPO2:$version
   done
 
   if [ "$PUSH" = "push" ]; then
     $docker push $DOCKER_REPO1:$tag
-    $docker push $DOCKER_REPO2:$tag
     for version in $VERSIONS; do
       $docker push $DOCKER_REPO1:$version
-      $docker push $DOCKER_REPO2:$version
     done
   fi
   echo "============================================================="
@@ -80,14 +73,12 @@ multi_arch_build() {
 
   for version in $VERSIONS; do
     dockerRepoArgs="$dockerRepoArgs --tag $DOCKER_REPO1:$version"
-    dockerRepoArgs="$dockerRepoArgs --tag $DOCKER_REPO2:$version"
   done
 
   $docker buildx build --pull --platform=$(echo $ARCHES | sed 's/ /,/g') $dockerRepoArgs \
     --build-arg REPO_DIR="$REPO_DIR" \
     --build-arg VERSION="$gitDescribe" \
     --tag $DOCKER_REPO1:$tag \
-    --tag $DOCKER_REPO2:$tag "$BUILD_DIR"
   echo "============================================================="
   echo " Completed multi arch build"
   echo "============================================================="
