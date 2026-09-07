@@ -7,9 +7,9 @@ use kaspa_consensus_core::errors::consensus::ConsensusError::UnexpectedPruningPo
 use kaspa_consensus_core::tx::ScriptPublicKey;
 use kaspa_hashes::Hash as KaspaHash;
 use kaspa_p2p_lib::common::ProtocolError;
-use kaspa_p2p_lib::pb::kaspad_message::Payload;
+use kaspa_p2p_lib::pb::karlsend_message::Payload;
 use kaspa_p2p_lib::pb::{
-    AddressesMessage, KaspadMessage, OutpointAndUtxoEntryPair, PongMessage, RequestNextPruningPointUtxoSetChunkMessage,
+    AddressesMessage, KarlsendMessage, OutpointAndUtxoEntryPair, PongMessage, RequestNextPruningPointUtxoSetChunkMessage,
     RequestPruningPointUtxoSetMessage,
 };
 use kaspa_p2p_lib::{Adaptor, Hub, PeerKey, make_message};
@@ -142,7 +142,7 @@ impl UtxoSetImporter {
         adaptor: Arc<Adaptor>,
         peer_key: PeerKey,
         pruning_point_hash: KaspaHash,
-        mut receiver: Receiver<KaspadMessage>,
+        mut receiver: Receiver<KarlsendMessage>,
     ) -> Result<(), ProtocolError> {
         let mut utxos_committed_count = 0;
         let mut utxo_chunk_count = 0;

@@ -3,7 +3,7 @@ use kaspa_rpc_core::api::rpc::RpcApi;
 use kaspa_wrpc_client::client::ConnectOptions;
 use kaspa_wrpc_client::error::Error;
 use kaspa_wrpc_client::prelude::*;
-use kaspa_wrpc_client::{KaspaRpcClient, WrpcEncoding};
+use kaspa_wrpc_client::{KarlsenRpcClient, WrpcEncoding};
 use log::{debug, info, warn};
 use std::sync::Arc;
 use std::time::Duration;
@@ -14,7 +14,7 @@ pub struct KaspadManager {
 }
 
 impl Manager for KaspadManager {
-    type Type = Arc<KaspaRpcClient>;
+    type Type = Arc<KarlsenRpcClient>;
     type Error = Error;
 
     async fn create(&self) -> Result<Self::Type, Self::Error> {
@@ -34,11 +34,11 @@ impl Manager for KaspadManager {
     }
 }
 
-pub async fn connect_client(network_id: NetworkId, rpc_url: Option<String>) -> Result<KaspaRpcClient, Error> {
+pub async fn connect_client(network_id: NetworkId, rpc_url: Option<String>) -> Result<KarlsenRpcClient, Error> {
     let url = if let Some(url) = &rpc_url { url } else { &Resolver::default().get_url(WrpcEncoding::Borsh, network_id).await? };
 
     debug!("Connecting to Kaspad {}", url);
-    let client = KaspaRpcClient::new_with_args(WrpcEncoding::Borsh, Some(url), None, Some(network_id), None)?;
+    let client = KarlsenRpcClient::new_with_args(WrpcEncoding::Borsh, Some(url), None, Some(network_id), None)?;
     client.connect(Some(connect_options())).await.map_err(|e| {
         warn!("Kaspad connection failed: {e}");
         e

@@ -1,7 +1,7 @@
 use kaspa_p2p_lib::common::ProtocolError;
-use kaspa_p2p_lib::pb::kaspad_message::Payload;
-use kaspa_p2p_lib::pb::{KaspadMessage, VersionMessage};
-use kaspa_p2p_lib::{ConnectionInitializer, IncomingRoute, KaspadHandshake, KaspadMessagePayloadType, Router};
+use kaspa_p2p_lib::pb::karlsend_message::Payload;
+use kaspa_p2p_lib::pb::{KarlsendMessage, VersionMessage};
+use kaspa_p2p_lib::{ConnectionInitializer, IncomingRoute, KarlsendHandshake, KarlsendMessagePayloadType, Router};
 use simply_kaspa_cli::cli_args::CliArgs;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -11,11 +11,11 @@ use uuid::Uuid;
 
 pub struct P2pInitializer {
     cli_args: CliArgs,
-    sender: Sender<KaspadMessage>,
+    sender: Sender<KarlsendMessage>,
 }
 
 impl P2pInitializer {
-    pub fn new(cli_args: CliArgs, sender: Sender<KaspadMessage>) -> Self {
+    pub fn new(cli_args: CliArgs, sender: Sender<KarlsendMessage>) -> Self {
         P2pInitializer { cli_args, sender }
     }
 }
@@ -23,7 +23,7 @@ impl P2pInitializer {
 #[async_trait]
 impl ConnectionInitializer for P2pInitializer {
     async fn initialize_connection(&self, router: Arc<Router>) -> Result<(), ProtocolError> {
-        let mut handshake = KaspadHandshake::new(&router);
+        let mut handshake = KarlsendHandshake::new(&router);
         router.start();
         let sender = self.sender.clone();
         let version_msg = handshake.handshake(self.version_message()).await?;
@@ -34,7 +34,7 @@ impl ConnectionInitializer for P2pInitializer {
             }
         });
         handshake.exchange_ready_messages().await?;
-        self.sender.send(KaspadMessage { request_id: 0, response_id: 0, payload: Some(Payload::Version(version_msg)) }).await.unwrap();
+        self.sender.send(KarlsendMessage { request_id: 0, response_id: 0, payload: Some(Payload::Version(version_msg)) }).await.unwrap();
         Ok(())
     }
 }
@@ -57,48 +57,48 @@ impl P2pInitializer {
 
 fn subscribe_all(router: &Arc<Router>) -> IncomingRoute {
     router.subscribe(vec![
-        KaspadMessagePayloadType::Addresses,
-        KaspadMessagePayloadType::Block,
-        KaspadMessagePayloadType::Transaction,
-        KaspadMessagePayloadType::BlockLocator,
-        KaspadMessagePayloadType::RequestAddresses,
-        KaspadMessagePayloadType::RequestRelayBlocks,
-        KaspadMessagePayloadType::RequestTransactions,
-        KaspadMessagePayloadType::IbdBlock,
-        KaspadMessagePayloadType::InvRelayBlock,
-        KaspadMessagePayloadType::InvTransactions,
-        KaspadMessagePayloadType::Ping,
-        KaspadMessagePayloadType::Pong,
-        // KaspadMessagePayloadType::Verack,
-        // KaspadMessagePayloadType::Version,
-        KaspadMessagePayloadType::TransactionNotFound,
-        KaspadMessagePayloadType::Reject,
-        KaspadMessagePayloadType::PruningPointUtxoSetChunk,
-        KaspadMessagePayloadType::RequestIbdBlocks,
-        KaspadMessagePayloadType::UnexpectedPruningPoint,
-        KaspadMessagePayloadType::IbdBlockLocator,
-        KaspadMessagePayloadType::IbdBlockLocatorHighestHash,
-        KaspadMessagePayloadType::RequestNextPruningPointUtxoSetChunk,
-        KaspadMessagePayloadType::DonePruningPointUtxoSetChunks,
-        KaspadMessagePayloadType::IbdBlockLocatorHighestHashNotFound,
-        KaspadMessagePayloadType::BlockWithTrustedData,
-        KaspadMessagePayloadType::DoneBlocksWithTrustedData,
-        KaspadMessagePayloadType::RequestPruningPointAndItsAnticone,
-        KaspadMessagePayloadType::BlockHeaders,
-        KaspadMessagePayloadType::RequestNextHeaders,
-        KaspadMessagePayloadType::DoneHeaders,
-        KaspadMessagePayloadType::RequestPruningPointUtxoSet,
-        KaspadMessagePayloadType::RequestHeaders,
-        KaspadMessagePayloadType::RequestBlockLocator,
-        KaspadMessagePayloadType::PruningPoints,
-        KaspadMessagePayloadType::RequestPruningPointProof,
-        KaspadMessagePayloadType::PruningPointProof,
-        // KaspadMessagePayloadType::Ready,
-        KaspadMessagePayloadType::BlockWithTrustedDataV4,
-        KaspadMessagePayloadType::TrustedData,
-        KaspadMessagePayloadType::RequestIbdChainBlockLocator,
-        KaspadMessagePayloadType::IbdChainBlockLocator,
-        KaspadMessagePayloadType::RequestAntipast,
-        KaspadMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks,
+        KarlsendMessagePayloadType::Addresses,
+        KarlsendMessagePayloadType::Block,
+        KarlsendMessagePayloadType::Transaction,
+        KarlsendMessagePayloadType::BlockLocator,
+        KarlsendMessagePayloadType::RequestAddresses,
+        KarlsendMessagePayloadType::RequestRelayBlocks,
+        KarlsendMessagePayloadType::RequestTransactions,
+        KarlsendMessagePayloadType::IbdBlock,
+        KarlsendMessagePayloadType::InvRelayBlock,
+        KarlsendMessagePayloadType::InvTransactions,
+        KarlsendMessagePayloadType::Ping,
+        KarlsendMessagePayloadType::Pong,
+        // KarlsendMessagePayloadType::Verack,
+        // KarlsendMessagePayloadType::Version,
+        KarlsendMessagePayloadType::TransactionNotFound,
+        KarlsendMessagePayloadType::Reject,
+        KarlsendMessagePayloadType::PruningPointUtxoSetChunk,
+        KarlsendMessagePayloadType::RequestIbdBlocks,
+        KarlsendMessagePayloadType::UnexpectedPruningPoint,
+        KarlsendMessagePayloadType::IbdBlockLocator,
+        KarlsendMessagePayloadType::IbdBlockLocatorHighestHash,
+        KarlsendMessagePayloadType::RequestNextPruningPointUtxoSetChunk,
+        KarlsendMessagePayloadType::DonePruningPointUtxoSetChunks,
+        KarlsendMessagePayloadType::IbdBlockLocatorHighestHashNotFound,
+        KarlsendMessagePayloadType::BlockWithTrustedData,
+        KarlsendMessagePayloadType::DoneBlocksWithTrustedData,
+        KarlsendMessagePayloadType::RequestPruningPointAndItsAnticone,
+        KarlsendMessagePayloadType::BlockHeaders,
+        KarlsendMessagePayloadType::RequestNextHeaders,
+        KarlsendMessagePayloadType::DoneHeaders,
+        KarlsendMessagePayloadType::RequestPruningPointUtxoSet,
+        KarlsendMessagePayloadType::RequestHeaders,
+        KarlsendMessagePayloadType::RequestBlockLocator,
+        KarlsendMessagePayloadType::PruningPoints,
+        KarlsendMessagePayloadType::RequestPruningPointProof,
+        KarlsendMessagePayloadType::PruningPointProof,
+        // KarlsendMessagePayloadType::Ready,
+        KarlsendMessagePayloadType::BlockWithTrustedDataV4,
+        KarlsendMessagePayloadType::TrustedData,
+        KarlsendMessagePayloadType::RequestIbdChainBlockLocator,
+        KarlsendMessagePayloadType::IbdChainBlockLocator,
+        KarlsendMessagePayloadType::RequestAntipast,
+        KarlsendMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks,
     ])
 }
